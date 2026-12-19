@@ -9,7 +9,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Open **http://localhost:5173/**. On macOS/Linux, use `npm` instead of `npm.cmd`.
+Open **http://localhost:5173/un_resume/**. On macOS/Linux, use `npm` instead of `npm.cmd`.
 
 ## Make it yours
 
@@ -45,7 +45,7 @@ Exports wait for local fonts and images. The PDF uses high-resolution image page
 
 The local review version now contains **all five actual movie posters and photographs of all four artists**, as requested. Images are stored locally and work in the PNG and PDF exports. Source credits are included on the website, in the music chapter's exports, and in [`public/artwork-credits.html`](public/artwork-credits.html).
 
-**Before public publication:** the five movie poster files are identified by Wikipedia as non-free editorial images. Wikipedia's fair-use rationales do not grant a reuse license to this website. Sai Abhyankkar's photo is from his All About Music speaker profile; no public reuse license was found. Obtain permission or replace these six images with appropriately licensed assets before deploying this image edition publicly. No public deployment has been performed. This is a local review build, not a claim that those assets are cleared for unrestricted reuse.
+**Before public publication:** the five movie poster files are identified by Wikipedia as non-free editorial images. Wikipedia's fair-use rationales do not grant a reuse license to this website. Sai Abhyankkar's photo is from his All About Music speaker profile; no public reuse license was found. Obtain permission or replace these six images with appropriately licensed assets before deploying this image edition publicly. Their inclusion does not mean those assets are cleared for unrestricted reuse.
 
 The [Baththa poster reference](https://en.wikipedia.org/wiki/File:Baththa_poster.jpg) was successfully retrieved for this update and is now included. The other poster sources and all rights metadata are recorded in the manifest. Original files are unchanged and displayed in fitted frames.
 
@@ -77,15 +77,23 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-The complete deployable site is in **`dist/`**. All assets are bundled, and Vite's relative base supports deployment under a subdirectory.
+The complete deployable site is in **`dist/`**. All assets are bundled. The Vite base is `/un_resume/` for the project's GitHub Pages URL.
+
+### GitHub Pages
+
+The public URL is **https://nikhilsourav347.github.io/un_resume/**. In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. Do not publish the raw `main` branch root: its `index.html` points to development JSX, which GitHub Pages cannot compile.
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) installs dependencies, builds with Vite, verifies the built assets, and deploys **only `dist/`**. Every push to `main` triggers deployment; it can also be run manually from the Actions tab. Build output stays out of Git.
+
+Use `npm.cmd run test:pages` after building to check the production entry, repository asset paths, local images, fonts, and credits. `node tests/pages-smoke.mjs` checks the site in a browser at `http://localhost:4173/un_resume/`; set `PREVIEW_URL` to the public URL to verify a deployment.
 
 For a permanent sharing link:
 
 1. Run `npm.cmd run build`.
-2. Upload the **contents of `dist/`** to any static hosting service. With Netlify Drop, drag the `dist` folder into its manual deployment area. With a Git-connected static host such as Cloudflare Pages, use build command `npm run build` and output directory `dist`.
+2. For GitHub Pages, push to `main` and let the workflow deploy. For a different static host's domain root, first build with `npm.cmd run build -- --base ./`, then upload the **contents of `dist/`**. With Netlify Drop, drag the `dist` folder into its manual deployment area.
 3. Open the host's HTTPS URL and use the website's copy/share button. Optionally attach your own domain in the host's dashboard.
 
-No service keys, backend, or environment secrets are required. Deployment itself has not been performed.
+No service keys, backend, or environment secrets are required. GitHub Pages is deployed by the repository workflow above.
 
 Official hosting references: [Netlify manual deployment](https://docs.netlify.com/deploy/create-deploys/) and [Vite static deployment](https://vite.dev/guide/static-deploy).
 
