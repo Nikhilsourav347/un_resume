@@ -1,0 +1,150 @@
+/* Real images retain the surrounding editorial compositions. */
+.film-poster > img {
+  object-fit: contain;
+  background: #0d1226;
+}
+.artist-art.has-photo {
+  padding: 14px;
+  isolation: isolate;
+  color: var(--white);
+}
+.artist-art.has-photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.6s ease;
+}
+.artist-art.has-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #151b3525,
+    transparent 35%,
+    #151b350a 65%,
+    #151b3570
+  );
+  pointer-events: none;
+}
+.artist:hover .artist-art.has-photo > img {
+  transform: scale(1.035);
+}
+.artist-art.has-photo > span {
+  background: var(--navy);
+  color: var(--white);
+  padding: 4px 6px;
+  align-self: flex-start;
+  font-size: 24px;
+}
+.artist-art.has-photo > small {
+  background: var(--navy);
+  color: var(--white);
+  padding: 6px 7px;
+  align-self: flex-start;
+}
+.photo-credits {
+  font-size: 9px;
+  line-height: 1.7;
+  margin-top: 25px;
+  max-width: 880px;
+  color: var(--navy);
+}
+.photo-credits a,
+.artwork-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mag-films > div > img {
+  width: 235px;
+  height: 280px;
+  object-fit: contain;
+  display: block;
+  background: #0d1226;
+}
+.mag-music h2 {
+  font-size: 75px;
+}
+.mag-music .mag-reflection {
+  font-size: 15px;
+  margin-block: 16px;
+}
+.mag-music .mag-artists {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0 10px;
+  padding: 15px 0;
+}
+.mag-artists > div {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.mag-artists > div > img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 9px;
+}
+.mag-artists > div > span {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 3px 4px;
+  font-size: 8px;
+}
+.mag-artists strong {
+  display: block;
+  font-size: 26px;
+  line-height: 1.1;
+}
+.mag-artists small {
+  display: block;
+  font-size: 9px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+.mag-photo-credits {
+  font-size: 8px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  color: var(--navy);
+}
+.mag-photo-credits a {
+  text-decoration: underline;
+}
+.mag-music .mag-tracks > div {
+  padding-block: 8px;
+}
+.mag-music .mag-endquote {
+  margin-top: 22px;
+  font-size: 28px;
+}
+@media (max-width: 760px) {
+  .artist-art.has-photo {
+    padding: 11px;
+  }
+  .artist-art.has-photo > span {
+    font-size: 20px;
+  }
+  .artist-art.has-photo > small {
+    font-size: 6px;
+    padding: 5px;
+  }
+  .photo-credits {
+    font-size: 9px;
+    margin-top: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artist:hover .artist-art.has-photo > img {
+    transform: none;
+  }
+}

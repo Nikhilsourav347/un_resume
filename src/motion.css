@@ -1,0 +1,108 @@
+.chapter h2 {
+  opacity: 0.65;
+  transform: translateY(16px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.turning,
+.choice {
+  min-height: calc(100svh - 72px);
+  display: flex;
+  flex-direction: column;
+}
+.turning blockquote,
+.choice-main {
+  margin-block: auto;
+  padding-block: 45px;
+}
+.choice-main {
+  width: 100%;
+}
+.choice cite {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .turning,
+  .choice {
+    min-height: calc(100svh - 62px);
+  }
+  .turning blockquote,
+  .choice-main {
+    padding-block: 32px;
+  }
+}
+.chapter.in-view h2 {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hero-art {
+  translate: 0 var(--cover-drift, 0px);
+}
+.intro {
+  animation:
+    intro-bg 1.75s both,
+    poster-reveal 1.75s both;
+}
+.motion-toggle {
+  background: transparent;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid currentColor;
+  padding: 8px 0;
+  white-space: nowrap;
+}
+.turning .interlude-label,
+.turning-bottom > p {
+  color: var(--navy);
+}
+.thought-6 > span,
+.thought-6 figcaption {
+  color: var(--navy);
+}
+.identity-tags span:nth-child(2) {
+  color: var(--navy);
+}
+.baththa .poster-year,
+.baththa .poster-edition {
+  color: #fff;
+}
+.track-list > a > span {
+  opacity: 0.85;
+}
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+.motion-paused .hero-art,
+.exporting .hero-art {
+  translate: none;
+}
+.motion-paused .chapter h2,
+.exporting .chapter h2 {
+  opacity: 1;
+  transform: none;
+}
+@keyframes poster-reveal {
+  0%,
+  87% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter h2 {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-art {
+    translate: none;
+  }
+  .motion-toggle {
+    display: none;
+  }
+}

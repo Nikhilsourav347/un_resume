@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.npm-cache/
+test-results/
+output/
+.DS_Store
